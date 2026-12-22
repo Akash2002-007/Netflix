@@ -1,0 +1,246 @@
+
+/* NAVBAR */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 65px;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-links li:hover {
+  color: #e50914;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: white;
+}
+
+.profile {
+  background: #e50914;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+/* HERO BANNER */
+
+.banner {
+  height: 600px;
+  background-image:
+    linear-gradient(to right, #000 5%, transparent 90%),
+    url("https://image.tmdb.org/t/p/original/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg");
+  background-size: cover;
+  background-position: center 25%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.banner-content {
+  color: white;
+  margin-left: 5%;
+  max-width: 550px;
+  z-index: 2;
+}
+
+.banner-label {
+  color: #e50914;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.banner-content h1 {
+  font-size: 55px;
+  margin: 15px 0;
+}
+
+.banner-description {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.banner-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.banner-buttons button {
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.play-btn {
+  background: white;
+  color: black;
+}
+
+.info-btn {
+  background: rgba(100, 100, 100, 0.8);
+  color: white;
+}
+
+.play-btn:hover,
+.info-btn:hover {
+  opacity: 0.8;
+}
+
+.banner-fade {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(transparent, #111);
+}
+
+/* MOVIE SECTIONS */
+
+.movie-container {
+  background: #111;
+  padding: 20px 0 50px;
+  margin-top: -5px;
+}
+
+.movie-section {
+  padding: 0 5%;
+  margin-bottom: 35px;
+  color: white;
+}
+
+.movie-section h2 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.movie-row {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 10px 0 20px;
+}
+
+.movie-row::-webkit-scrollbar {
+  height: 5px;
+}
+
+.movie-row::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+/* MOVIE CARDS */
+
+.movie-card {
+  min-width: 180px;
+  height: 260px;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 5;
+}
+
+.movie-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  background: linear-gradient(transparent, black);
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.movie-card:hover .movie-overlay {
+  opacity: 1;
+}
+
+.movie-overlay h3 {
+  font-size: 15px;
+}
+
+.movie-overlay p {
+  color: #e50914;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 3%;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .banner {
+    height: 500px;
+    background-position: center;
+  }
+
+  .banner-content h1 {
+    font-size: 35px;
+  }
+
+  .banner-description {
+    font-size: 14px;
+  }
+
+  .movie-card {
+    min-width: 140px;
+    height: 210px;
+  }
+
+  .movie-section {
+    padding: 0 3%;
+  }
+}
